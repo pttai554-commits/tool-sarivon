@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarivon Auto Builder v4 — Local</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Sarivon Auto Builder <span class="badge">v4 · local</span></h1>
+      <p>Fill in shop + domain → preview → download the theme ZIP. Upload that ZIP via <b>Giao diện / Theme</b> on Sarivon — <b>never</b> via Backup &amp; Restore.</p>
+    </div>
+  </header>
+
+  <div class="steps" aria-label="3 steps">
+    <div class="step active" id="step1">1 · Fill info<small>Shop name + domain. Email is auto-generated as support@domain.</small></div>
+    <div class="step" id="step2">2 · Preview<small>Pick any of the 15 pages below and check it in the browser frame.</small></div>
+    <div class="step" id="step3">3 · Download ZIP<small>Upload the ZIP file — not any HTML file — via Giao diện / Theme.</small></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>Shop info</h2>
+        <p class="hint">Filling only the shop name + domain is enough to download the ZIP. Saving the shop is optional.</p>
+        <label for="shopName">Shop name</label>
+        <input type="text" id="shopName" placeholder="e.g. Kavressa" autocomplete="off">
+        <label for="domain">Domain</label>
+        <input type="text" id="domain" placeholder="e.g. kavressa.com" autocomplete="off">
+        <p class="auto">Email (auto): <b id="emailPreview">support@[domain]</b></p>
+        <label for="address">Address (optional — shown as [address] if blank)</label>
+        <input type="text" id="address" placeholder="e.g. 559 Juniper St, La Verne, CA 91750" autocomplete="off">
+        <label>Topic</label>
+        <div class="chips">
+          <button type="button" class="chip" data-topic="Skirts">Skirts</button>
+          <button type="button" class="chip" data-topic="Dresses" aria-pressed="true">Dresses</button>
+          <button type="button" class="chip" data-topic="Jewelry">Jewelry</button>
+          <button type="button" class="chip" data-topic="Bags">Bags</button>
+        </div>
+        <label>Flat tone (no gradients)</label>
+        <div class="chips">
+          <button type="button" class="swatch" data-tone="blush"><span class="dot" style="background:#C06A78"></span>Blush Pink</button>
+          <button type="button" class="swatch" data-tone="burgundy" aria-pressed="true"><span class="dot" style="background:#6B1F2A"></span>Burgundy</button>
+          <button type="button" class="swatch" data-tone="emerald"><span class="dot" style="background:#0F3D2E"></span>Emerald</button>
+          <button type="button" class="swatch" data-tone="navy"><span class="dot" style="background:#1B2A4A"></span>Navy</button>
+          <button type="button" class="swatch" data-tone="terracotta"><span class="dot" style="background:#B4502A"></span>Terracotta</button>
+          <button type="button" class="swatch" data-tone="sage"><span class="dot" style="background:#6F8261"></span>Sage Green</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn secondary" id="saveShop">Save shop</button>
+          <span class="muted">Saved shops are stored in this browser (localStorage) only.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Saved shops</h2>
+        <div id="savedList"><p class="muted">No saved shops yet.</p></div>
+      </section>
+
+      <section class="card">
+        <h2>How to upload to Sarivon (5 steps)</h2>
+        <ol class="guide">
+          <li>In Sarivon admin, go to <b>Giao diện / Theme</b>.</li>
+          <li>Choose <b>Upload theme / Tải theme lên</b>.</li>
+          <li>Select the theme ZIP file (do <b>not</b> unzip it).</li>
+          <li>Wait for the upload, then set it as the active theme.</li>
+          <li>Open your store and check Home + the 14 policy pages.</li>
+        </ol>
+        <p class="warning"><b>Never</b> upload the theme ZIP via Backup &amp; Restore — a theme ZIP is not a backup file, and a single HTML file is not a theme.</p>
+        <p class="muted">Contact block on every page: [company] / support@domain.com / [address] / Monday – Saturday, 8:00 AM – 7:00 PM (EST). Shipping flat $6.99 · 30-day returns.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>Preview — 15 pages</h2>
+        <p class="hint">All 15 tabs wrap onto multiple rows — nothing is hidden. The preview uses the exact same layout CSS and tone variables as the exported ZIP.</p>
+        <div class="browser">
+          <div class="browserbar">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <span class="urlbar" id="urlBar">https://[domain]/</span>
+            <button type="button" class="btn" id="dlZipTop" disabled>Tải ZIP</button>
+          </div>
+          <div class="tabs" id="tabs" role="group" aria-label="Pages"></div>
+          <div class="preview"><iframe id="previewFrame" title="Store preview" sandbox="allow-same-origin"></iframe></div>
+        </div>
+      </section>
+
+      <section class="download">
+        <h2>⬇ Download your theme ZIP</h2>
+        <p><b>The file to upload to Sarivon is this ZIP</b> — not any stray HTML file. The ZIP contains theme.json first, then Home + 14 policy pages.</p>
+        <div class="filename" id="zipFilename">…-sarivon-theme.zip</div>
+        <p class="muted" id="dlHint">Enter a shop name and a domain (e.g. kavressa.com) to enable the ZIP download.</p>
+        <div class="btnrow">
+          <button type="button" class="btn" id="dlZipMain" disabled>Tải theme ZIP</button>
+          <button type="button" class="btn ghost" id="dlHtmlOnly">Tải HTML lẻ — chỉ để xem (view-only)</button>
+        </div>
+        <p class="muted">The single-HTML button is <b>view-only</b>: it downloads one page to check in a browser. Do not upload it to Sarivon.</p>
+        <p class="warning"><b>Never</b> via Backup &amp; Restore. Upload via <b>Giao diện / Theme</b> only.</p>
+        <div class="notice" id="zipNotice"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>Local test version — runs on your own computer at http://localhost:8000 · No data leaves your browser except the photo/CDN fetches used while building the ZIP. If a photo fails to load, that page shows a flat-colour placeholder and the ZIP still downloads.</footer>
+</div>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
